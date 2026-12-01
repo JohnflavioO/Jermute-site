@@ -81,7 +81,7 @@ com a mesma aparência e navegação.
 
 ### Elementos da Home
 
-1. Cabeçalho: "JERMUTE MORAES / ADVOCACIA" (**provisório** — aplicar arquivo oficial do símbolo JM e validar em tamanho pequeno)
+1. Cabeçalho: logo oficial JMM (`public/brand/`; originais em `docs/referencias/marca/`)
 2. Hero azul-noturno: rótulo "ADVOCACIA / ATENDIMENTO DIRETO", título "Decisões que pedem leitura cuidadosa.", subtítulo, botão dourado "Como atendemos →", ilustração em linhas (arcos concêntricos dourados)
 3. Áreas de atuação: 01 Família e Patrimônio · 02 Recursos e Tribunais (linha superior, título serifado, seta)
 4. Método de trabalho: "Entender o caso. Explicar as opções. Definir os próximos passos."
@@ -121,7 +121,7 @@ com insert público e leitura apenas autenticada.
 
 ## 8. Pendências
 
-- [ ] Arquivo oficial do símbolo JM (SVG)
+- [x] Logo oficial JMM (recebida em PNG/WebP; SVG ainda desejável)
 - [ ] Confirmar fontes e tom do dourado para texto pequeno
 - [ ] Lista completa de subdomínios e inventário de páginas
 - [ ] Exportar conteúdo do WordPress (posts, páginas, mídias)
