@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Serif, Open_Sans } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const notoSerif = Noto_Serif({
@@ -31,7 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${notoSerif.variable} ${openSans.variable} antialiased`}
     >
-      <body className="min-h-screen bg-ivory text-ink">{children}</body>
+      <body className="flex min-h-screen flex-col bg-ivory text-ink">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

@@ -8,7 +8,7 @@ const nav = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line/60 bg-ivory">
+    <header className="relative z-20 border-b border-line/60 bg-ivory">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-5 sm:px-8">
         {/* Composição provisória — substituir pelo arquivo oficial do símbolo JM */}
         <Link href="/" className="leading-tight">

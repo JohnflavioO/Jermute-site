@@ -1,0 +1,30 @@
+import { cacheLife } from "next/cache";
+import type { Area, Artigo } from "./database.types";
+import { supabasePublic } from "./supabase";
+
+export async function getAreas(): Promise<Area[]> {
+  "use cache";
+  cacheLife("hours");
+  const { data, error } = await supabasePublic()
+    .from("areas")
+    .select("*")
+    .order("ordem");
+  if (error) throw new Error(`Erro ao carregar áreas: ${error.message}`);
+  return data;
+}
+
+export async function getArea(slug: string): Promise<Area | null> {
+  const areas = await getAreas();
+  return areas.find((a) => a.slug === slug) ?? null;
+}
+
+export async function getArtigosPublicados(): Promise<Artigo[]> {
+  "use cache";
+  cacheLife("hours");
+  const { data, error } = await supabasePublic()
+    .from("artigos")
+    .select("*")
+    .order("publicado_em", { ascending: false });
+  if (error) throw new Error(`Erro ao carregar artigos: ${error.message}`);
+  return data;
+}
