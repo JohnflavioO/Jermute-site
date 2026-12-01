@@ -87,7 +87,11 @@ export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicia
           <input type="checkbox" name="consentimento" className="mt-1 size-4 accent-navy" {...aria("consentimento")} />
           <span>
             Concordo com o uso destes dados para que o escritório entre em contato
-            sobre a minha mensagem.
+            sobre a minha mensagem, conforme a{" "}
+            <a href="/politica-de-privacidade" target="_blank" className="text-navy underline decoration-gold-ink underline-offset-4">
+              Política de Privacidade
+            </a>
+            .
           </span>
         </label>
         {erro("consentimento")}

@@ -14,17 +14,21 @@ export type Database = {
       areas: {
         Row: {
           ativo: boolean;
+          conteudo: string | null;
           created_at: string;
           destaque_home: boolean;
           id: string;
           nome: string;
           ordem: number;
+          origem_url: string | null;
           resumo: string | null;
           slug: string;
           updated_at: string;
         };
         Insert: {
           ativo?: boolean;
+          conteudo?: string | null;
+          origem_url?: string | null;
           created_at?: string;
           destaque_home?: boolean;
           id?: string;
@@ -111,6 +115,34 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["leads"]["Insert"]>;
         Relationships: [];
       };
+      paginas: {
+        Row: {
+          conteudo: string;
+          created_at: string;
+          id: string;
+          origem_url: string | null;
+          publicado: boolean;
+          resumo: string | null;
+          rotulo: string | null;
+          slug: string;
+          titulo: string;
+          updated_at: string;
+        };
+        Insert: {
+          conteudo?: string;
+          created_at?: string;
+          id?: string;
+          origem_url?: string | null;
+          publicado?: boolean;
+          resumo?: string | null;
+          rotulo?: string | null;
+          slug: string;
+          titulo: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["paginas"]["Insert"]>;
+        Relationships: [];
+      };
       redirects: {
         Row: {
           ativo: boolean;
@@ -145,3 +177,4 @@ export type Database = {
 
 export type Area = Database["public"]["Tables"]["areas"]["Row"];
 export type Artigo = Database["public"]["Tables"]["artigos"]["Row"];
+export type Pagina = Database["public"]["Tables"]["paginas"]["Row"];

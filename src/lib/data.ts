@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import type { Area, Artigo } from "./database.types";
+import type { Area, Artigo, Pagina } from "./database.types";
 import { supabasePublic } from "./supabase";
 
 export async function getAreas(): Promise<Area[]> {
@@ -49,4 +49,16 @@ export async function getEscritorio(): Promise<Escritorio | null> {
     .maybeSingle();
   if (error) throw new Error(`Erro ao carregar dados do escritório: ${error.message}`);
   return (data?.valor as Escritorio | undefined) ?? null;
+}
+
+export async function getPagina(slug: string): Promise<Pagina | null> {
+  "use cache";
+  cacheLife("hours");
+  const { data, error } = await supabasePublic()
+    .from("paginas")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) throw new Error(`Erro ao carregar página ${slug}: ${error.message}`);
+  return data;
 }

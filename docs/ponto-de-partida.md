@@ -138,3 +138,25 @@ com insert público e leitura apenas autenticada.
 4. Páginas de área, Artigos, Sobre, Contato
 5. Migração de conteúdo + mapa de URLs
 6. Publicação + 301 dos subdomínios + acompanhamento de indexação
+
+## 10. Conteúdo migrado do site antigo (01/12/2026) — revisar com o Dr. Jermute
+
+Textos copiados de jermute.adv.br para a tabela `paginas` (e `areas.conteudo`),
+com correções pontuais apenas:
+
+| Página nova | Origem | Ajustes feitos |
+|---|---|---|
+| `/sobre` | `/o-escritorio/` | Só formatação |
+| `/recursos-e-tribunais` | `/atuacao-recursal/` | Só formatação |
+| `/politica-de-privacidade` | mesmo caminho | Removido e-mail "[Inserir e-mail…]"; WhatsApp (61) e "São Paulo (Vila Olímpia)" trocados pelo telefone atual e link para /contato |
+| `/politica-de-uso-dos-cookies` | mesmo caminho | Removida frase de rascunho ("Para completar a tríade…"); WhatsApp trocado por link para /contato |
+| `/termo-de-uso` | mesmo caminho | Link da Política de Privacidade corrigido |
+
+Pontos para revisão:
+
+- [ ] Política de cookies cita Google Analytics, Google Maps e WhatsApp Business — o novo site ainda não usa nenhum deles
+- [ ] Política de privacidade fala só de recursos em tribunais superiores; o novo site também atende Família e Patrimônio
+- [ ] Endereço de SP: o site antigo cita "Vila Olímpia" na política e Engenheiro Coelho no rodapé — qual vale?
+- [ ] E-mail oficial do escritório (não há nenhum no site antigo)
+- [ ] Tom do texto "O escritório" (empresarial/recursal) x conceito novo (família, patrimônio e recursos)
+- [ ] Conteúdo de Família e Patrimônio (subdomínio familiaesucessoes), Trabalhista e Eleitoral

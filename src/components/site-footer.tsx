@@ -14,6 +14,7 @@ export async function SiteFooter() {
             <Link href="/#atuacao" className="hover:text-gold-ink">Atuação</Link>
             <Link href="/#metodo" className="hover:text-gold-ink">Método</Link>
             <Link href="/artigos" className="hover:text-gold-ink">Artigos</Link>
+            <Link href="/sobre" className="hover:text-gold-ink">Sobre</Link>
             <Link href="/contato" className="hover:text-gold-ink">Contato</Link>
           </nav>
         </div>
@@ -23,6 +24,14 @@ export async function SiteFooter() {
             <Canais e={e} />
           </div>
         ) : null}
+        <nav
+          aria-label="Documentos"
+          className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-xs text-muted"
+        >
+          <Link href="/politica-de-privacidade" className="hover:text-navy">Política de privacidade</Link>
+          <Link href="/politica-de-uso-dos-cookies" className="hover:text-navy">Política de cookies</Link>
+          <Link href="/termo-de-uso" className="hover:text-navy">Termos de uso</Link>
+        </nav>
       </div>
     </footer>
   );
