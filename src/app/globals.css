@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Identidade JMM — paleta de partida (docs/ponto-de-partida.md §4) */
+@theme {
+  --color-navy: #13283c;
+  --color-navy-soft: #1d3a55;
+  --color-ivory: #f8f5ef;
+  --color-sand: #e8e3db;
+  --color-gold: #d6b782;
+  /* Dourado escurecido para texto pequeno sobre fundo claro (5,7:1 sobre marfim) — tom a validar */
+  --color-gold-ink: #7a5c2e;
+  --color-ink: #13283c;
+  --color-muted: #4a5a6a;
+  --color-line: #d9cdb8;
+
+  --font-serif: var(--font-noto-serif), Georgia, serif;
+  --font-sans: var(--font-open-sans), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-ink);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
