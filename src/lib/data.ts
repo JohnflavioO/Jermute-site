@@ -28,3 +28,25 @@ export async function getArtigosPublicados(): Promise<Artigo[]> {
   if (error) throw new Error(`Erro ao carregar artigos: ${error.message}`);
   return data;
 }
+
+export type Escritorio = {
+  advogado: string;
+  oabs: string[];
+  enderecos: { cidade: string; linhas: string[] }[];
+  telefone?: { exibicao: string; e164: string };
+  whatsapp?: { exibicao: string; e164: string };
+  horario?: string;
+  instagram?: string;
+};
+
+export async function getEscritorio(): Promise<Escritorio | null> {
+  "use cache";
+  cacheLife("hours");
+  const { data, error } = await supabasePublic()
+    .from("configuracoes")
+    .select("valor")
+    .eq("chave", "escritorio")
+    .maybeSingle();
+  if (error) throw new Error(`Erro ao carregar dados do escritório: ${error.message}`);
+  return (data?.valor as Escritorio | undefined) ?? null;
+}

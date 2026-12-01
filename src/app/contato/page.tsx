@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/page-hero";
-import { getAreas } from "@/lib/data";
+import { Canais, EscritorioInfo } from "@/components/escritorio-info";
+import { getAreas, getEscritorio } from "@/lib/data";
 import { ContatoForm } from "./contato-form";
 
 export const metadata: Metadata = {
@@ -16,6 +17,17 @@ async function Formulario({ searchParams }: { searchParams: PageProps<"/contato"
   return <ContatoForm areas={areas} areaInicial={area} />;
 }
 
+async function Atendimento() {
+  const e = await getEscritorio();
+  if (!e) return null;
+  return (
+    <aside aria-label="Dados do escritório" className="grid gap-8 border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+      <EscritorioInfo e={e} />
+      <Canais e={e} />
+    </aside>
+  );
+}
+
 export default function ContatoPage({ searchParams }: PageProps<"/contato">) {
   return (
     <>
@@ -23,10 +35,13 @@ export default function ContatoPage({ searchParams }: PageProps<"/contato">) {
         <p>Atendimento direto com o advogado, por vídeo e presencial quando necessário.</p>
       </PageHero>
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-        <div className="max-w-2xl">
-          <Suspense fallback={<p className="text-muted">Carregando formulário…</p>}>
-            <Formulario searchParams={searchParams} />
-          </Suspense>
+        <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
+          <div className="max-w-2xl">
+            <Suspense fallback={<p className="text-muted">Carregando formulário…</p>}>
+              <Formulario searchParams={searchParams} />
+            </Suspense>
+          </div>
+          <Atendimento />
         </div>
       </section>
     </>

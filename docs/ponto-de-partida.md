@@ -128,7 +128,7 @@ com insert público e leitura apenas autenticada.
 - [ ] Acesso ao DNS de `jermute.adv.br`
 - [ ] Integrações atuais (Analytics/Tag Manager, Pixel, WhatsApp)
 - [ ] Textos de Sobre, Método e páginas Trabalhista/Eleitoral revistos
-- [ ] Dados de contato, OAB, endereços, redes sociais
+- [x] Dados de contato, OAB, endereços, redes sociais (tabela `configuracoes`; WhatsApp a confirmar)
 
 ## 9. Fases
 
