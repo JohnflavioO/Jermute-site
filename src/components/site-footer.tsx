@@ -12,7 +12,7 @@ export async function SiteFooter() {
           <Logo className="h-12 w-auto self-start" />
           <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy">
             <Link href="/#atuacao" className="hover:text-gold-ink">Atuação</Link>
-            <Link href="/#metodo" className="hover:text-gold-ink">Método</Link>
+            <Link href="/#como-atendemos" className="hover:text-gold-ink">Como atendemos</Link>
             <Link href="/artigos" className="hover:text-gold-ink">Artigos</Link>
             <Link href="/sobre" className="hover:text-gold-ink">Sobre</Link>
             <Link href="/contato" className="hover:text-gold-ink">Contato</Link>

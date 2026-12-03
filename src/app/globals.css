@@ -75,3 +75,6 @@ body {
 .prose-jmm li > p { margin: 0; }
 .prose-jmm li::marker { color: var(--color-gold-ink); }
 .prose-jmm small { font-size: 0.8125rem; }
+
+html { scroll-behavior: smooth; }
+#atuacao, #como-atendemos { scroll-margin-top: 1rem; }

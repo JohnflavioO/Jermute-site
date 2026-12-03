@@ -3,7 +3,7 @@ import { Logo } from "./logo";
 
 const nav = [
   { href: "/#atuacao", label: "Atuação" },
-  { href: "/#metodo", label: "Método" },
+  { href: "/#como-atendemos", label: "Como atendemos" },
   { href: "/artigos", label: "Artigos" },
 ];
 
