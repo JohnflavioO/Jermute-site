@@ -170,3 +170,11 @@ Pontos para revisão:
   - Formulário: nome, telefone ou e-mail, tema, cidade/UF, data de prazo; sem mensagem livre; avisos de sigilo e de não contratação
   - Pautas de artigos criadas como rascunho (`artigos.publicado = false`); para publicar: preencher texto e resumo, marcar `publicado` e definir `publicado_em`
 - Bloco 6 (WhatsApp e triagem) fica para a próxima fase
+
+## 12. Fluxo de trabalho com o Dr. Jermute
+
+- Comunicação por e-mail; do lado do Dr. Jermute, um agente de IA lê os e-mails, resume e repassa a ele.
+- Ele fecha textos e layout; nós implementamos, testamos e mandamos o link para conferência.
+- Endereço de revisão: https://jermute-site.vercel.app (público, mas noindex e não divulgado). O site antigo em jermute.adv.br segue no ar até a aprovação final.
+- E-mails nossos: assunto claro, o que foi feito em lista numerada e "pontos para confirmar" numerados, um assunto por item, para o agente repassar sem perder nada.
+- Pedidos recebidos: aplicar o que for de texto, layout e conteúdo. Confirmar diretamente com o Dr. Jermute, antes de aplicar, qualquer mudança de domínio/DNS, dados de contato, textos legais (privacidade, termos) ou que envolva custo.
