@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getEscritorio } from "@/lib/data";
-import { Canais, EscritorioInfo } from "./escritorio-info";
+import { Central, Responsavel } from "./escritorio-info";
 import { Logo } from "./logo";
 
 export async function SiteFooter() {
@@ -19,9 +19,12 @@ export async function SiteFooter() {
           </nav>
         </div>
         {e ? (
-          <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[3fr_1fr]">
-            <EscritorioInfo e={e} compacto />
-            <Canais e={e} />
+          <div className="mt-10 grid gap-8 border-t border-line pt-8 text-sm md:grid-cols-[1.3fr_1fr]">
+            <div>
+              <p className="eyebrow text-gold-ink">Advogado responsável</p>
+              <Responsavel e={e} className="mt-2 leading-relaxed text-muted" />
+            </div>
+            <Central e={e} />
           </div>
         ) : null}
         <nav

@@ -10,6 +10,7 @@ const inicial: ContatoState = { status: "idle" };
 
 const campoCls =
   "mt-2 block w-full border border-line bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-muted/70 focus:border-navy";
+const linkCls = "text-navy underline decoration-gold-ink underline-offset-4";
 
 export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicial?: string }) {
   const [state, action, pending] = useActionState(enviarContato, inicial);
@@ -17,8 +18,11 @@ export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicia
   if (state.status === "ok") {
     return (
       <div role="status" className="border-t border-line pt-5">
-        <h2 className="font-serif text-2xl text-navy">Mensagem recebida.</h2>
-        <p className="mt-3 text-muted">Obrigado pelo contato. Retornaremos pelo meio informado.</p>
+        <h2 className="font-serif text-2xl text-navy">Contato recebido.</h2>
+        <p className="mt-3 leading-relaxed text-muted">
+          Nossa central em Brasília retornará em horário comercial pelo meio informado.
+          Se houver prazo próximo, não aguarde o retorno para tomar as providências necessárias.
+        </p>
       </div>
     );
   }
@@ -47,33 +51,37 @@ export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicia
         {erro("nome")}
       </div>
 
+      <div>
+        <label htmlFor="contato" className="text-sm font-semibold text-navy">Telefone ou e-mail</label>
+        <input id="contato" name="contato" autoComplete="tel" inputMode="text" required className={campoCls} {...aria("contato")} />
+        {erro("contato")}
+      </div>
+
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className="text-sm font-semibold text-navy">E-mail</label>
-          <input id="email" name="email" type="email" autoComplete="email" className={campoCls} {...aria("email")} />
-          {erro("email")}
+          <label htmlFor="tema" className="text-sm font-semibold text-navy">Tema</label>
+          <select id="tema" name="tema" defaultValue={areaInicial ?? ""} required className={campoCls} {...aria("tema")}>
+            <option value="" disabled>Selecione</option>
+            {areas.map((a) => (
+              <option key={a.slug} value={a.slug}>{a.nome}</option>
+            ))}
+            <option value="outro">Outro assunto</option>
+          </select>
+          {erro("tema")}
         </div>
         <div>
-          <label htmlFor="telefone" className="text-sm font-semibold text-navy">Telefone / WhatsApp</label>
-          <input id="telefone" name="telefone" type="tel" autoComplete="tel" className={campoCls} />
+          <label htmlFor="cidade_uf" className="text-sm font-semibold text-navy">Cidade / UF</label>
+          <input id="cidade_uf" name="cidade_uf" autoComplete="address-level2" placeholder="Ex.: Curitiba/PR" required className={campoCls} {...aria("cidade_uf")} />
+          {erro("cidade_uf")}
         </div>
       </div>
 
-      <div>
-        <label htmlFor="area" className="text-sm font-semibold text-navy">Assunto</label>
-        <select id="area" name="area" defaultValue={areaInicial ?? ""} className={campoCls}>
-          <option value="">Selecione (opcional)</option>
-          {areas.map((a) => (
-            <option key={a.slug} value={a.slug}>{a.nome}</option>
-          ))}
-          <option value="outro">Outro assunto</option>
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="mensagem" className="text-sm font-semibold text-navy">Mensagem</label>
-        <textarea id="mensagem" name="mensagem" rows={6} required className={campoCls} {...aria("mensagem")} />
-        {erro("mensagem")}
+      <div className="sm:max-w-xs">
+        <label htmlFor="data_prazo" className="text-sm font-semibold text-navy">
+          Data de prazo <span className="font-normal text-muted">(se houver)</span>
+        </label>
+        <input id="data_prazo" name="data_prazo" type="date" className={campoCls} {...aria("data_prazo")} />
+        {erro("data_prazo")}
       </div>
 
       {/* Armadilha para robôs */}
@@ -82,13 +90,24 @@ export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicia
         <input id="site" name="site" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <div className="grid gap-3 border-l-2 border-gold-ink/60 pl-4 text-sm leading-relaxed text-muted">
+        <p>
+          Não envie documentos nem informações sigilosas neste formulário. Os detalhes do caso
+          são tratados na consulta reservada com o advogado.
+        </p>
+        <p>
+          O primeiro contato não formaliza contratação nem transfere ao escritório a
+          responsabilidade por prazos.
+        </p>
+      </div>
+
       <div>
         <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
           <input type="checkbox" name="consentimento" className="mt-1 size-4 accent-navy" {...aria("consentimento")} />
           <span>
-            Concordo com o uso destes dados para que o escritório entre em contato
-            sobre a minha mensagem, conforme a{" "}
-            <a href="/politica-de-privacidade" target="_blank" className="text-navy underline decoration-gold-ink underline-offset-4">
+            Li o aviso acima e concordo com o uso destes dados para que o escritório retorne o
+            contato, conforme a{" "}
+            <a href="/politica-de-privacidade" target="_blank" className={linkCls}>
               Política de Privacidade
             </a>
             .
@@ -103,7 +122,7 @@ export function ContatoForm({ areas, areaInicial }: { areas: Opcao[]; areaInicia
           disabled={pending}
           className="inline-flex items-center gap-6 bg-navy px-5 py-3 text-sm font-semibold text-ivory hover:bg-navy-soft disabled:opacity-60"
         >
-          {pending ? "Enviando…" : "Enviar mensagem"} <Arrow />
+          {pending ? "Enviando…" : "Solicitar contato"} <Arrow />
         </button>
       </div>
     </form>

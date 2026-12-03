@@ -92,22 +92,26 @@ export type Database = {
       leads: {
         Row: {
           area_slug: string | null;
+          cidade_uf: string | null;
           consentimento: boolean;
           created_at: string;
+          data_prazo: string | null;
           email: string | null;
           id: string;
-          mensagem: string;
+          mensagem: string | null;
           nome: string;
           origem: string | null;
           telefone: string | null;
         };
         Insert: {
           area_slug?: string | null;
+          cidade_uf?: string | null;
           consentimento: boolean;
           created_at?: string;
+          data_prazo?: string | null;
           email?: string | null;
           id?: string;
-          mensagem: string;
+          mensagem?: string | null;
           nome: string;
           origem?: string | null;
           telefone?: string | null;

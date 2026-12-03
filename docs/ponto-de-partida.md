@@ -160,3 +160,13 @@ Pontos para revisão:
 - [ ] E-mail oficial do escritório (não há nenhum no site antigo)
 - [ ] Tom do texto "O escritório" (empresarial/recursal) x conceito novo (família, patrimônio e recursos)
 - [ ] Conteúdo de Família e Patrimônio (subdomínio familiaesucessoes), Trabalhista e Eleitoral
+
+## 11. Briefing do Dr. Jermute (03/12/2026)
+
+- Entrega 1 (blocos 1 e 2: cabeçalho, abertura, áreas) — branch `entrega-1-home`
+- Entrega 2 (blocos 3 a 5: como atendemos, artigos, contato e rodapé) — branch `entrega-2-home`, montada sobre a entrega 1
+  - Telefone principal (61) 2107-9424; endereço só de Brasília (Sala 601, conforme o Dr. Jermute; o site antigo dizia 501)
+  - Celular de SP guardado em `configuracoes` com `exibir: false` (não aparece no site)
+  - Formulário: nome, telefone ou e-mail, tema, cidade/UF, data de prazo; sem mensagem livre; avisos de sigilo e de não contratação
+  - Pautas de artigos criadas como rascunho (`artigos.publicado = false`); para publicar: preencher texto e resumo, marcar `publicado` e definir `publicado_em`
+- Bloco 6 (WhatsApp e triagem) fica para a próxima fase

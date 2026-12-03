@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/page-hero";
-import { Canais, EscritorioInfo } from "@/components/escritorio-info";
+import { Central, Responsavel } from "@/components/escritorio-info";
 import { getAreas, getEscritorio } from "@/lib/data";
 import { ContatoForm } from "./contato-form";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Fale diretamente com o advogado. Atendimento por vídeo e presencial quando necessário.",
+  description:
+    "Solicite contato com a central do escritório em Brasília, que atende em horário comercial.",
 };
 
 async function Formulario({ searchParams }: { searchParams: PageProps<"/contato">["searchParams"] }) {
@@ -22,8 +23,11 @@ async function Atendimento() {
   if (!e) return null;
   return (
     <aside aria-label="Dados do escritório" className="grid gap-8 border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-      <EscritorioInfo e={e} />
-      <Canais e={e} />
+      <Central e={e} />
+      <div className="border-t border-line pt-5 text-sm">
+        <p className="eyebrow text-gold-ink">Advogado responsável</p>
+        <Responsavel e={e} className="mt-2 leading-relaxed text-muted" />
+      </div>
     </aside>
   );
 }
@@ -31,8 +35,12 @@ async function Atendimento() {
 export default function ContatoPage({ searchParams }: PageProps<"/contato">) {
   return (
     <>
-      <PageHero eyebrow="Contato" title="Conte o que está acontecendo.">
-        <p>Atendimento direto com o advogado, por vídeo e presencial quando necessário.</p>
+      <PageHero eyebrow="Contato" title="Solicitar contato.">
+        <p>
+          Nossa central em Brasília recebe os primeiros contatos em horário comercial. Depois de
+          verificar se o escritório pode atender à demanda, combinamos, quando cabível, uma
+          consulta reservada com o advogado.
+        </p>
       </PageHero>
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">

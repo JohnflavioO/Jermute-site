@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { getArtigosPublicados } from "@/lib/data";
 
@@ -24,7 +25,11 @@ export default async function ArtigosPage() {
                 {a.publicado_em ? (
                   <p className="eyebrow text-gold-ink">{dataBR.format(new Date(a.publicado_em))}</p>
                 ) : null}
-                <h2 className="mt-2 font-serif text-2xl text-navy">{a.titulo}</h2>
+                <h2 className="mt-2 font-serif text-2xl text-navy">
+                  <Link href={`/artigos/${a.slug}`} className="hover:underline hover:decoration-gold-ink hover:underline-offset-4">
+                    {a.titulo}
+                  </Link>
+                </h2>
                 {a.resumo ? <p className="mt-2 text-sm leading-relaxed text-muted">{a.resumo}</p> : null}
               </li>
             ))}

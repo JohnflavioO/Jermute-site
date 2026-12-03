@@ -35,6 +35,7 @@ export type Escritorio = {
   enderecos: { cidade: string; linhas: string[] }[];
   telefone?: { exibicao: string; e164: string };
   whatsapp?: { exibicao: string; e164: string };
+  celular_secundario?: { exibicao: string; e164: string; exibir?: boolean };
   horario?: string;
   instagram?: string;
 };
@@ -61,4 +62,9 @@ export async function getPagina(slug: string): Promise<Pagina | null> {
     .maybeSingle();
   if (error) throw new Error(`Erro ao carregar página ${slug}: ${error.message}`);
   return data;
+}
+
+export async function getArtigo(slug: string): Promise<Artigo | null> {
+  const artigos = await getArtigosPublicados();
+  return artigos.find((a) => a.slug === slug) ?? null;
 }

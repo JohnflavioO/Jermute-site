@@ -1,20 +1,30 @@
 import type { Escritorio } from "@/lib/data";
 
-/** Advogado, OABs, endereços e canais de contato. */
-export function EscritorioInfo({ e, compacto = false }: { e: Escritorio; compacto?: boolean }) {
+/** "Jermute Miranda Moraes | OAB/SP … | OAB/PR …" — identificação do responsável. */
+export function Responsavel({ e, className }: { e: Escritorio; className?: string }) {
   return (
-    <div className={compacto ? "grid gap-6 text-sm sm:grid-cols-3" : "grid gap-8"}>
-      <div>
-        <p className="font-semibold text-navy">{e.advogado}</p>
-        <ul className="mt-1 text-muted">
-          {e.oabs.map((o) => (
-            <li key={o}>{o}</li>
-          ))}
-        </ul>
-      </div>
+    <p className={className}>
+      <span className="font-semibold text-navy">{e.advogado}</span>
+      {e.oabs.map((o) => (
+        <span key={o}>
+          {" "}
+          <span className="whitespace-nowrap">
+            <span aria-hidden="true" className="pr-2 text-gold-ink">|</span>
+            {o}
+          </span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Central de atendimento (endereço real) e canais. */
+export function Central({ e }: { e: Escritorio }) {
+  return (
+    <div className="grid gap-6">
       {e.enderecos.map((end) => (
         <address key={end.cidade} className="not-italic">
-          <p className="eyebrow text-gold-ink">{end.cidade}</p>
+          <p className="eyebrow text-gold-ink">Central de atendimento · {end.cidade}</p>
           <p className="mt-2 leading-relaxed text-muted">
             {end.linhas.map((l, i) => (
               <span key={i} className="block">{l}</span>
@@ -22,6 +32,7 @@ export function EscritorioInfo({ e, compacto = false }: { e: Escritorio; compact
           </p>
         </address>
       ))}
+      <Canais e={e} />
     </div>
   );
 }
@@ -31,9 +42,10 @@ export function Canais({ e }: { e: Escritorio }) {
     <ul className="grid gap-2 text-sm">
       {e.telefone ? (
         <li>
-          <a href={`tel:${e.telefone.e164}`} className="text-navy underline decoration-gold-ink underline-offset-4">
+          <a href={`tel:${e.telefone.e164}`} className="text-base font-semibold text-navy underline decoration-gold-ink underline-offset-4">
             {e.telefone.exibicao}
           </a>
+          {e.horario ? <span className="block text-muted">{e.horario}</span> : null}
         </li>
       ) : null}
       {e.whatsapp ? (
@@ -53,7 +65,6 @@ export function Canais({ e }: { e: Escritorio }) {
           </a>
         </li>
       ) : null}
-      {e.horario ? <li className="text-muted">{e.horario}</li> : null}
     </ul>
   );
 }
