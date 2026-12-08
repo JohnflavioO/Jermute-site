@@ -38,6 +38,8 @@ export type Escritorio = {
   celular_secundario?: { exibicao: string; e164: string; exibir?: boolean };
   horario?: string;
   instagram?: string;
+  razao_social?: string;
+  cnpj?: string;
 };
 
 export async function getEscritorio(): Promise<Escritorio | null> {

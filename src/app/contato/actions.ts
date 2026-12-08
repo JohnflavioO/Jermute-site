@@ -1,6 +1,6 @@
 "use server";
 
-import { supabasePublic } from "@/lib/supabase";
+import { enviarParaCaixaDoEscritorio } from "@/lib/email";
 
 export type ContatoState =
   | { status: "idle" }
@@ -51,19 +51,11 @@ export async function enviarContato(_prev: ContatoState, form: FormData): Promis
     return { status: "erro", mensagem: "Revise os campos destacados.", campos };
   }
 
-  const { error } = await supabasePublic().from("leads").insert({
-    nome: nome!,
-    email,
-    telefone,
-    area_slug: tema,
-    cidade_uf: cidadeUf,
-    data_prazo: prazo,
-    origem: "site:/contato",
-    consentimento,
-  });
-
-  if (error) {
-    console.error("Falha ao salvar contato", error);
+  // Envio único para a caixa do escritório. Nada é gravado em banco nem em log.
+  try {
+    await enviarParaCaixaDoEscritorio({ nome: nome!, email, telefone, tema: tema!, cidadeUf: cidadeUf!, prazo });
+  } catch (e) {
+    console.error("Falha ao enviar contato:", e instanceof Error ? e.name : "erro");
     return {
       status: "erro",
       mensagem: "Não foi possível enviar agora. Tente novamente ou ligue para a central.",

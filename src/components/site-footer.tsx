@@ -35,6 +35,16 @@ export async function SiteFooter() {
           <Link href="/politica-de-uso-dos-cookies" className="hover:text-navy">Política de cookies</Link>
           <Link href="/termo-de-uso" className="hover:text-navy">Termos de uso</Link>
         </nav>
+        {e?.razao_social ? (
+          <p className="mt-4 text-xs leading-relaxed text-muted">
+            <span>{e.razao_social}</span>
+            {e.cnpj ? (
+              <>
+                {" "}· <span className="whitespace-nowrap">CNPJ {e.cnpj}</span>
+              </>
+            ) : null}
+          </p>
+        ) : null}
       </div>
     </footer>
   );
