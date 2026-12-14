@@ -49,5 +49,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Tudo, exceto os arquivos internos de build (sem conteúdo do site).
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  matcher: ["/((?!_next/static|_next/image|api/manter-supabase).*)"],
 };
